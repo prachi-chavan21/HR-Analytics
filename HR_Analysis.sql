@@ -99,4 +99,107 @@ FROM hr_employee
 GROUP BY salary_group
 ORDER BY MIN("MonthlyIncome");
 
---
+--7. Job Satisfaction Analysis
+
+SELECT
+    "JobSatisfaction" AS satisfaction_level,
+
+    COUNT(*) AS total_employees,
+
+    SUM(
+        CASE
+            WHEN "Attrition" = 'Yes' THEN 1
+            ELSE 0
+        END
+    ) AS employees_left,
+
+    ROUND(
+        SUM(CASE WHEN "Attrition" = 'Yes' THEN 1.0 ELSE 0 END)
+        * 100 / COUNT(*), 2
+    ) AS attrition_rate
+
+FROM hr_employee
+GROUP BY "JobSatisfaction"
+ORDER BY satisfaction_level;
+
+
+--8. Overtime Analysis
+SELECT
+    "OverTime",
+    COUNT(*) AS total_employees,
+
+    SUM(
+        CASE
+            WHEN "Attrition" = 'Yes' THEN 1
+            ELSE 0
+        END
+    ) AS employees_left,
+
+    ROUND(
+        SUM(CASE WHEN "Attrition" = 'Yes' THEN 1.0 ELSE 0 END)
+        * 100 / COUNT(*), 2
+    ) AS attrition_rate
+
+FROM hr_employee
+GROUP BY "OverTime"
+ORDER BY "OverTime";
+
+
+--9. Job Role Analysis
+SELECT
+    "JobRole",
+
+    COUNT(*) AS total_employees,
+
+    SUM(
+        CASE
+            WHEN "Attrition" = 'Yes' THEN 1
+            ELSE 0
+        END
+    ) AS employees_left,
+
+    ROUND(
+        SUM(CASE WHEN "Attrition" = 'Yes' THEN 1.0 ELSE 0 END)
+        * 100 / COUNT(*), 2
+    ) AS attrition_rate
+
+FROM hr_employee
+GROUP BY "JobRole"
+ORDER BY attrition_rate DESC;
+
+
+--10. Employee Retention Analysis
+SELECT
+    CASE
+        WHEN "YearsAtCompany" <= 2 THEN '0-2 Years'
+        WHEN "YearsAtCompany" BETWEEN 3 AND 5 THEN '3-5 Years'
+        WHEN "YearsAtCompany" BETWEEN 6 AND 10 THEN '6-10 Years'
+        ELSE '10+ Years'
+    END AS experience_group,
+
+    COUNT(*) AS total_employees,
+
+    SUM(
+        CASE
+            WHEN "Attrition" = 'Yes' THEN 1
+            ELSE 0
+        END
+    ) AS employees_left,
+
+    SUM(
+        CASE
+            WHEN "Attrition" = 'No' THEN 1
+            ELSE 0
+        END
+    ) AS employees_retained,
+
+    ROUND(
+        SUM(CASE WHEN "Attrition" = 'Yes' THEN 1.0 ELSE 0 END)
+        * 100 / COUNT(*), 2
+    ) AS attrition_rate
+
+FROM hr_employee
+GROUP BY experience_group
+ORDER BY MIN("YearsAtCompany");
+
+
